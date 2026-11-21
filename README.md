@@ -197,32 +197,53 @@ streamlit run app.py
 ```
 *Access the application in your browser at `http://localhost:8501`.*
 
-### 4. Run the Automated Test Suite (127 Tests)
+### 4. Run the Automated Test Suite (138 Tests)
 ```powershell
 pytest -v --tb=short
 ```
 
-### 5. Verify End-to-End System Startup
+### 5. Using the ExecutionOps CLI
+Analyze any incident directly from the terminal without opening the web browser:
+```powershell
+# Analyze incident with human-readable diagnostic report
+python cli.py analyze "Database connection pool exhausted during peak checkout" --severity High --error-rate 15.0
+
+# Output machine-readable JSON for integration into CI/CD or PagerDuty
+python cli.py analyze "Pod memory limits exceeded" --json
+
+# View system incident summary
+python cli.py summary
+```
+
+### 6. Run with Docker Compose
+```powershell
+docker compose up --build
+```
+Access the application at: `http://localhost:8501`
+
+### 7. Verify End-to-End System Startup
 ```powershell
 python verify_startup.py
 ```
 
-### 6. (Optional) Reset Demo Data
+### 8. (Optional) Reset Demo Data
 ```powershell
 python reset_demo_data.py
 ```
 
 ---
 
-## 🧪 Automated Test Suite (127 Tests Passing)
+## 🧪 Automated Test Suite (138 Tests Passing)
 
 The test suite thoroughly covers all modules:
-- [`tests/test_nlu.py`](file:///f:/college%20placement/myridius/tests/test_nlu.py) (29 tests): Text normalization, multiword phrases, keyword pairs, synonyms, negation/contradiction detection, ambiguous input questions, and ranking.
-- [`tests/test_risk_scoring.py`](file:///f:/college%20placement/myridius/tests/test_risk_scoring.py) (27 tests): Mathematical normalization, score clamping, boundary classifications, missing metric disclosure, and weight redistribution.
-- [`tests/test_root_cause.py`](file:///f:/college%20placement/myridius/tests/test_root_cause.py) (13 tests): Diagnostic rule detection, signal synthesis, confidence labels, and disclaimers.
-- [`tests/test_recommendations.py`](file:///f:/college%20placement/myridius/tests/test_recommendations.py) (12 tests): Template matching, approval requirement flags, and verification checklists.
-- [`tests/test_database.py`](file:///f:/college%20placement/myridius/tests/test_database.py) (28 tests): Isolated `tmp_path` SQLite CRUD, search/filtering, demo vs. user record separation, approvals, and audit events.
-- [`tests/test_models.py`](file:///f:/college%20placement/myridius/tests/test_models.py) (24 tests): Enums, status lifecycle state machine, auto-ID generation, and serialization.
+- `tests/test_cli.py` (3 tests): CLI subcommands, JSON argument parsing, and end-to-end incident execution.
+- `tests/test_edge_cases.py` (8 tests): Outlier metrics clamping, negative latencies, extreme error rates, and empty/whitespace inputs.
+- `tests/test_nlu.py` (29 tests): Text normalization, multiword phrases, keyword pairs, synonyms, negation/contradiction detection, ambiguous input questions, and ranking.
+- `tests/test_risk_scoring.py` (27 tests): Mathematical normalization, score clamping, boundary classifications, missing metric disclosure, and weight redistribution.
+- `tests/test_root_cause.py` (13 tests): Diagnostic rule detection, signal synthesis, confidence labels, and disclaimers.
+- `tests/test_recommendations.py` (12 tests): Template matching, approval requirement flags, and verification checklists.
+- `tests/test_database.py` (28 tests): Isolated `tmp_path` SQLite CRUD, search/filtering, demo vs. user record separation, approvals, and audit events.
+- `tests/test_models.py` (24 tests): Enums, status lifecycle state machine, auto-ID generation, and serialization.
 
 ```text
 ============================= test session starts =============================
