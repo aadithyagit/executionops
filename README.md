@@ -16,7 +16,13 @@ Engineering teams triage ambiguous incidents under pressure with incomplete metr
 
 **ExecutionOps** combines a **deterministic NLU triage engine** (plus optional LLM narrative summarization with deterministic fallback), transparent **0–100 dynamic risk scoring** with missing-metric weight redistribution, **explainable hypotheses**, **local runbook/historical retrieval**, **incident correlation**, **simulated dependency blast-radius graphs**, **idempotent webhook/telemetry ingestion**, and a **role-gated Human-in-the-Loop (HITL) remediation workflow** — all running locally with **\$0 paid API cost**.
 
-## 2. Key Features
+## 2. Screenshots (Captured from Live Docker Stack)
+
+| Executive Overview | AI Reliability & Evaluation | FastAPI OpenAPI Docs |
+|:---:|:---:|:---:|
+| ![ExecutionOps Overview](docs/screenshots/executive_overview.png) | ![ExecutionOps AI Evaluation](docs/screenshots/ai_evaluation.png) | ![ExecutionOps FastAPI Docs](docs/screenshots/fastapi_docs.png) |
+
+## 3. Key Features
 
 - **Two Core Triage Modes:** Mode A (Quick Free-Text Explanation, zero auto-persistence) and Mode B (Detailed Metric Analysis with provisional risk scoring & SQLite/PostgreSQL persistence).
 - **Explainable Intelligence Panel (`src/explainability.py`):** Shows classification rationale, supporting vs. contradictory/negated evidence, missing data, per-factor risk contributions, rejected alternative rules, uncertainty notes, and next actions (never claims hypotheses are verified root causes).
@@ -133,6 +139,6 @@ python scripts/evaluate_nlu.py
 
 - **Demo auth defaults:** Seeded RBAC accounts (`viewer`, `operator`, `approver`) exist only when `EXECUTIONOPS_DEMO_MODE=true`; rotate `EXECUTIONOPS_AUTH_SECRET` and disable demo mode outside local evaluation.
 - **No live destructive actions:** Remediation execution and rollback are simulated dry-runs only.
-- **No live cloud/DB verification in local audit:** PostgreSQL URL & Docker Compose profile are provided, while local tests ran against SQLite because Docker Desktop and PostgreSQL were not running locally.
+- **PostgreSQL 16 Docker verification (`2026-12-26`):** Verified live against `postgres:16-alpine` via `docker compose --profile postgres up -d` — `/ready` reported `"dialect":"postgresql"`, `"migrations_applied":["001","002","003"]`, all 10 tables created, and SQLAlchemy ORM write/read/delete round-trip succeeded. (Fix applied in `src/config.py` normalizing `postgresql://` → `postgresql+psycopg2://` for SQLAlchemy 2.1 compatibility.)
 - **Webhook signatures:** Alertmanager/generic webhooks use idempotency keys but not yet HMAC signature verification.
 - **Static topology:** Service dependency graph uses simulated JSON topology rather than live OpenTelemetry trace discovery.

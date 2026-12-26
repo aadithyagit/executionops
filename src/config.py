@@ -49,7 +49,9 @@ def load_settings() -> Settings:
     raw_db_url = os.getenv("DATABASE_URL", "").strip()
     database_url = raw_db_url if raw_db_url else f"sqlite:///{sqlite_path.as_posix()}"
     if database_url.startswith("postgres://"):
-        database_url = database_url.replace("postgres://", "postgresql://", 1)
+        database_url = database_url.replace("postgres://", "postgresql+psycopg2://", 1)
+    elif database_url.startswith("postgresql://"):
+        database_url = database_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
     auth_secret = os.getenv("EXECUTIONOPS_AUTH_SECRET", "").strip()
     if not auth_secret:

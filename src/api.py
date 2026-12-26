@@ -140,6 +140,7 @@ class TelemetryIngestRequest(BaseModel):
 def create_app(db_path: Optional[Path] = None) -> FastAPI:
     settings = load_settings()
     active_db = db_path or settings.sqlite_path
+    active_db_url = f"sqlite:///{active_db.as_posix()}" if db_path is not None else settings.database_url
     configure_structured_logging(settings.log_level)
 
     @asynccontextmanager
@@ -147,7 +148,7 @@ def create_app(db_path: Optional[Path] = None) -> FastAPI:
         initialize_database(active_db)
         ensure_users_table(active_db)
         try:
-            run_migrations(database_url=f"sqlite:///{active_db.as_posix()}")
+            run_migrations(database_url=active_db_url)
         except Exception as exc:  # pragma: no cover - defensive startup log
             logger.warning("SQLAlchemy migration note: %s", exc)
         if settings.demo_mode and not is_sample_data_loaded(active_db):
@@ -245,7 +246,7 @@ def create_app(db_path: Optional[Path] = None) -> FastAPI:
     def ready(db: Path = Depends(get_db_path)):
         try:
             _ = get_all_incidents(db)
-            migrations = get_applied_migrations(database_url=f"sqlite:///{db.as_posix()}")
+            migrations = get_applied_migrations(database_url=active_db_url)
             return {
                 "status": "ready",
                 "database": "connected",
