@@ -1,0 +1,235 @@
+{
+  "documents": [
+    {
+      "id": "RB-001",
+      "type": "runbook",
+      "category": "Database and Storage",
+      "service": "orders-db",
+      "title": "PostgreSQL Connection Pool Exhaustion Runbook",
+      "summary": "Mitigate too many connections, PgBouncer saturation, and idle-in-transaction connection leaks.",
+      "content": "Check active connections via pg_stat_activity grouped by state. Identify idle-in-transaction sessions holding locks longer than 30 seconds. Inspect PgBouncer pool wait queue and max_client_conn. Verify application pool sizing matches replica count. Terminate orphaned sessions only with Approver approval and roll back offending deployment if connection leaks began after a release.",
+      "resolution_steps": [
+        "Inspect pg_stat_activity and lock waits",
+        "Check PgBouncer queue depth and saturation",
+        "Verify recent deploy did not drop connection context managers",
+        "Scale connection pooler cautiously with Approver sign-off"
+      ],
+      "tags": ["postgres", "connection pool", "pgbouncer", "database", "locks"]
+    },
+    {
+      "id": "RB-002",
+      "type": "runbook",
+      "category": "Database and Storage",
+      "service": "billing-db",
+      "title": "Slow Query & Deadlock Investigation Runbook",
+      "summary": "Diagnose missing indexes, sequential scans, and MySQL/PostgreSQL deadlocks.",
+      "content": "Capture slow query logs and run EXPLAIN ANALYZE on top digests. Check for recent schema migrations that dropped composite indexes or caused ORM N+1 query regressions. For deadlocks, inspect transaction lock ordering and reduce transaction scope so rows are locked consistently.",
+      "resolution_steps": [
+        "Run EXPLAIN ANALYZE on slowest query digests",
+        "Check recent migrations for dropped indexes",
+        "Inspect deadlock graphs and enforce consistent lock order"
+      ],
+      "tags": ["slow query", "deadlock", "index", "sql", "explain"]
+    },
+    {
+      "id": "RB-003",
+      "type": "runbook",
+      "category": "Performance and Latency",
+      "service": "api-gateway",
+      "title": "API Latency Spike & Timeout Triage Runbook",
+      "summary": "Isolate elevated p95/p99 latency, upstream queuing, cold starts, and slow responses.",
+      "content": "Compare p50, p95, and p99 latency across edge proxy, gateway, and downstream services. Separate client/network RTT from server processing TTFB. Check thread pool saturation, synchronous payload serialization, TLS handshake regressions, and cold starts after autoscaling.",
+      "resolution_steps": [
+        "Break down latency trace by gateway vs downstream span",
+        "Verify thread pool queue depth and CPU throttling",
+        "Compare response times before and after the latest release"
+      ],
+      "tags": ["latency", "p95", "timeout", "slow response", "api gateway"]
+    },
+    {
+      "id": "RB-004",
+      "type": "runbook",
+      "category": "Authentication and Access Control",
+      "service": "auth-service",
+      "title": "401/403 & SSO Token Failure Runbook",
+      "summary": "Resolve JWT signing key mismatches, SAML clock skew, OIDC errors, and RBAC lockouts.",
+      "content": "Verify IdP health and OIDC discovery endpoints. Check whether JWT key rotation invalidated active tokens prematurely. Confirm NTP clock synchronization for SAML assertions. Validate RBAC policy cache propagation and OAuth redirect URI configuration.",
+      "resolution_steps": [
+        "Inspect IdP status and token issuer keys",
+        "Check NTP clock drift across auth nodes",
+        "Verify RBAC cache freshness and redirect URIs"
+      ],
+      "tags": ["401", "403", "sso", "jwt", "oauth", "login"]
+    },
+    {
+      "id": "RB-005",
+      "type": "runbook",
+      "category": "Application Failure and Exceptions",
+      "service": "checkout-api",
+      "title": "HTTP 500 Spike & Crash Loop Recovery Runbook",
+      "summary": "Triage unhandled exceptions, deployment regressions, and readiness probe failures.",
+      "content": "Correlate 500 error spikes with the latest deployment timestamp and canary diff. Group stack traces by exception class (NullPointerException, KeyError, DTO validation mismatch). Check readiness probes and prepare rollback to the last known good artifact with human approval.",
+      "resolution_steps": [
+        "Diff current release against previous known-good tag",
+        "Group top stack traces from application logs",
+        "Request Approver sign-off for simulated/controlled rollback"
+      ],
+      "tags": ["http 500", "crash loop", "exception", "rollback", "deployment"]
+    },
+    {
+      "id": "RB-006",
+      "type": "runbook",
+      "category": "Infrastructure and Capacity Constraints",
+      "service": "worker-cluster",
+      "title": "Memory Pressure, OOMKill & Disk Exhaustion Runbook",
+      "summary": "Handle OOM kills, heap leaks, GC pauses, CPU saturation, inode depletion, and disk full alerts.",
+      "content": "Review 24-hour memory slope for monotonic growth indicating leaks. Check GC pause logs and container cgroup memory limits. Inspect disk usage (df -h) and inode usage (df -i) plus open file descriptor ulimits. Validate autoscaler quotas before scaling out.",
+      "resolution_steps": [
+        "Capture heap profile or GC pause histogram",
+        "Check df -h, df -i, and ulimit -n",
+        "Review HPA scaling limits and cloud vCPU quotas"
+      ],
+      "tags": ["oom", "memory leak", "cpu", "disk", "inode", "capacity"]
+    },
+    {
+      "id": "RB-007",
+      "type": "runbook",
+      "category": "Data Pipeline and Scheduled Jobs",
+      "service": "etl-scheduler",
+      "title": "Failed ETL DAG & Cron Job Recovery Runbook",
+      "summary": "Recover stalled Airflow DAGs, schema drift, dead-letter spikes, and missed cron SLAs.",
+      "content": "Verify scheduler heartbeat and task execution logs. Check upstream source manifests and compare schema versions for unexpected column additions or type changes. Inspect Kafka consumer lag and dead-letter queue payload counts before triggering idempotent backfill.",
+      "resolution_steps": [
+        "Check scheduler heartbeat and last successful watermark",
+        "Inspect source schema diff and DLQ samples",
+        "Backfill idempotently once root cause is fixed"
+      ],
+      "tags": ["etl", "airflow", "cron", "dag", "schema drift", "kafka"]
+    },
+    {
+      "id": "RB-008",
+      "type": "runbook",
+      "category": "External Dependency and Integrations",
+      "service": "payments-service",
+      "title": "Third-Party Payment & Webhook Outage Runbook",
+      "summary": "Handle upstream 502/503/429 responses, circuit breakers, and webhook delivery failures.",
+      "content": "Check vendor status pages for Razorpay, Stripe, SendGrid, or Twilio. Confirm circuit breaker state and verify bounded retries with exponential backoff and jitter are active. Enable graceful fallback queuing so customer requests are not silently dropped.",
+      "resolution_steps": [
+        "Check external vendor status page and 429 headers",
+        "Verify circuit breaker and retry backoff telemetry",
+        "Buffer non-critical webhooks for replay after recovery"
+      ],
+      "tags": ["razorpay", "stripe", "webhook", "third-party", "circuit breaker", "502"]
+    },
+    {
+      "id": "RB-009",
+      "type": "runbook",
+      "category": "Network and Connectivity",
+      "service": "edge-network",
+      "title": "DNS Failure, TLS Expiry & Packet Loss Runbook",
+      "summary": "Diagnose CoreDNS outages, expired SSL certificates, firewall blocks, and VPC drops.",
+      "content": "Test DNS resolution inside affected pods against CoreDNS. Check TLS certificate expiration dates and mTLS chain validity. Inspect recent security group, NACL, and BGP route changes. Measure packet loss, MTU fragmentation, and NAT gateway port exhaustion.",
+      "resolution_steps": [
+        "Verify CoreDNS health and pod resolv.conf",
+        "Inspect TLS cert expiry and chain with openssl",
+        "Audit recent security group / firewall / route edits"
+      ],
+      "tags": ["dns", "tls", "ssl", "packet loss", "firewall", "vpc"]
+    },
+    {
+      "id": "HIST-101",
+      "type": "historical_incident",
+      "category": "Database and Storage",
+      "service": "orders-db",
+      "title": "SIM-HIST: Flash Sale Connection Pool Saturation",
+      "summary": "Checkout latency hit 5s when ORM session leak exhausted PostgreSQL pool of 100 connections.",
+      "content": "Simulated historical incident: After deploying order-service v2.9, missing context-manager close left connections idle-in-transaction. Resolved by rolling back v2.9, recycling PgBouncer, and adding connection leak integration tests.",
+      "resolution_steps": ["Rollback offending release", "Recycle idle connections", "Add leak regression test"],
+      "tags": ["postgres", "pool", "checkout", "rollback", "idle-in-transaction"]
+    },
+    {
+      "id": "HIST-102",
+      "type": "historical_incident",
+      "category": "Authentication and Access Control",
+      "service": "auth-service",
+      "title": "SIM-HIST: JWT Key Rotation Outage",
+      "summary": "Unannounced signing key rotation invalidated active user sessions causing 401 storms.",
+      "content": "Simulated historical incident: Removing the previous public key immediately instead of keeping a dual-key JWKS overlap window caused 401 unauthorized spikes. Fixed by restoring prior key in JWKS for 24h overlap.",
+      "resolution_steps": ["Enable dual-key JWKS overlap", "Monitor 401 error drop"],
+      "tags": ["jwt", "jwks", "401", "key rotation"]
+    },
+    {
+      "id": "HIST-103",
+      "type": "historical_incident",
+      "category": "Application Failure and Exceptions",
+      "service": "checkout-api",
+      "title": "SIM-HIST: Unhandled NullPointerException After Config Push",
+      "summary": "Missing discount tier config caused HTTP 500 across 22% of checkout requests.",
+      "content": "Simulated historical incident: A config push dropped default fallback fields causing uncaught NullPointerException in coupon pricing. Restored previous config and added schema validation before deploy.",
+      "resolution_steps": ["Restore previous config", "Add CI config schema gate"],
+      "tags": ["http 500", "config", "nullpointer", "checkout"]
+    },
+    {
+      "id": "HIST-104",
+      "type": "historical_incident",
+      "category": "Infrastructure and Capacity Constraints",
+      "service": "worker-cluster",
+      "title": "SIM-HIST: Log Rotation Failure Filled Disk",
+      "summary": "Disabled logrotate filled /var/log to 99%, triggering kubelet pod evictions.",
+      "content": "Simulated historical incident: Verbose debug logging combined with broken logrotate filled node root volumes. Cleared rotated archives safely, restored INFO log level, and configured 80% disk alerts.",
+      "resolution_steps": ["Restore logrotate", "Set log level back to INFO", "Add 80% disk threshold alert"],
+      "tags": ["disk full", "logrotate", "eviction", "kubelet"]
+    },
+    {
+      "id": "HIST-105",
+      "type": "historical_incident",
+      "category": "Network and Connectivity",
+      "service": "edge-network",
+      "title": "SIM-HIST: Expired TLS Certificate on Public API",
+      "summary": "Automated ACME renewal failed silently due to firewall rule blocking HTTP-01 challenge.",
+      "content": "Simulated historical incident: Firewall change blocked ACME challenge traffic causing api.example.com certificate expiry. Re-opened challenge route, renewed certificate, and added 30-day/14-day expiry paging alerts.",
+      "resolution_steps": ["Allow ACME challenge route", "Renew TLS certificate", "Add 14-day expiry alert"],
+      "tags": ["tls", "ssl", "certificate", "firewall"]
+    },
+    {
+      "id": "HIST-106",
+      "type": "historical_incident",
+      "category": "Data Pipeline and Scheduled Jobs",
+      "service": "etl-scheduler",
+      "title": "SIM-HIST: Upstream Schema Drift Halted Nightly ETL",
+      "summary": "Source team renamed customer_tier column causing nightly warehouse load to fail.",
+      "content": "Simulated historical incident: Nightly ETL aborted during Parquet schema coercion. Coordinated versioned schema contract, updated staging view, and backfilled the missed day idempotently.",
+      "resolution_steps": ["Update schema contract", "Replay missed partition idempotently"],
+      "tags": ["etl", "schema drift", "parquet", "backfill"]
+    },
+    {
+      "id": "HIST-107",
+      "type": "historical_incident",
+      "category": "External Dependency and Integrations",
+      "service": "payments-service",
+      "title": "SIM-HIST: Upstream Payment Gateway 502 Degradation",
+      "summary": "External gateway outage tripped circuit breakers and queued payment retries.",
+      "content": "Simulated historical incident: Third-party card acquirer degraded for 28 minutes with HTTP 502 responses. Circuit breaker protected checkout threads while idempotent recovery queue processed deferred attempts after vendor recovery.",
+      "resolution_steps": ["Confirm circuit breaker open", "Replay idempotent retry queue post-recovery"],
+      "tags": ["payment gateway", "502", "circuit breaker", "retry"]
+    }
+  ],
+  "eval_queries": [
+    {"query": "PgBouncer ran out of connections and apps see too many connections", "expected_ids": ["RB-001", "HIST-101"]},
+    {"query": "MySQL deadlocks and missing index causing slow queries", "expected_ids": ["RB-002"]},
+    {"query": "p95 API gateway latency spiked after release with slow TTFB", "expected_ids": ["RB-003"]},
+    {"query": "JWT signing key rotation triggered 401 unauthorized storm", "expected_ids": ["RB-004", "HIST-102"]},
+    {"query": "HTTP 500 NullPointerException spike right after deploy", "expected_ids": ["RB-005", "HIST-103"]},
+    {"query": "Pods evicted because /var/log filled disk and logrotate broke", "expected_ids": ["RB-006", "HIST-104"]},
+    {"query": "Airflow ETL DAG aborted after upstream column rename schema drift", "expected_ids": ["RB-007", "HIST-106"]},
+    {"query": "Third-party payment gateway returns HTTP 502 and trips circuit breaker", "expected_ids": ["RB-008", "HIST-107"]},
+    {"query": "SSL TLS certificate expired on public API after firewall change", "expected_ids": ["RB-009", "HIST-105"]},
+    {"query": "CoreDNS lookup timeout and VPC packet loss across zones", "expected_ids": ["RB-009"]},
+    {"query": "OOMKilled worker containers with monotonic memory leak", "expected_ids": ["RB-006"]},
+    {"query": "SAML SSO clock skew failing corporate logins", "expected_ids": ["RB-004"]},
+    {"query": "Kafka consumer lag stalled nightly batch workflow", "expected_ids": ["RB-007"]},
+    {"query": "ORM session leak left PostgreSQL idle in transaction", "expected_ids": ["HIST-101", "RB-001"]},
+    {"query": "Twilio or SendGrid rate limiting 429 webhook retries", "expected_ids": ["RB-008"]},
+    {"query": "Checkout crashes with uncaught exception requiring rollback", "expected_ids": ["RB-005", "HIST-103"]}
+  ]
+}

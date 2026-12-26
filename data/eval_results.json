@@ -1,0 +1,496 @@
+{
+  "evaluated_at_utc": "2026-12-26T00:15:21.353943+00:00",
+  "dataset_summary": {
+    "total_samples": 168,
+    "categorized_samples": 156,
+    "negation_samples": 12,
+    "vague_samples": 12,
+    "categories": 8
+  },
+  "models": {
+    "naive_keyword_baseline": {
+      "accuracy": 0.6346,
+      "macro_f1": 0.687,
+      "per_category": {
+        "Performance and Latency": {
+          "precision": 0.4839,
+          "recall": 0.75,
+          "f1": 0.5882,
+          "support": 20
+        },
+        "Database and Storage": {
+          "precision": 0.8462,
+          "recall": 0.5789,
+          "f1": 0.6875,
+          "support": 19
+        },
+        "Authentication and Access Control": {
+          "precision": 0.8235,
+          "recall": 0.7368,
+          "f1": 0.7778,
+          "support": 19
+        },
+        "Application Failure and Exceptions": {
+          "precision": 0.5909,
+          "recall": 0.65,
+          "f1": 0.619,
+          "support": 20
+        },
+        "Infrastructure and Capacity Constraints": {
+          "precision": 0.875,
+          "recall": 0.7368,
+          "f1": 0.8,
+          "support": 19
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "precision": 1.0,
+          "recall": 0.5789,
+          "f1": 0.7333,
+          "support": 19
+        },
+        "External Dependency and Integrations": {
+          "precision": 0.9231,
+          "recall": 0.6,
+          "f1": 0.7273,
+          "support": 20
+        },
+        "Network and Connectivity": {
+          "precision": 0.75,
+          "recall": 0.45,
+          "f1": 0.5625,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "Performance and Latency": {
+          "Performance and Latency": 15,
+          "Network and Connectivity": 2,
+          "Insufficient Evidence": 2,
+          "Application Failure and Exceptions": 1
+        },
+        "Database and Storage": {
+          "Database and Storage": 11,
+          "Performance and Latency": 4,
+          "Insufficient Evidence": 3,
+          "Infrastructure and Capacity Constraints": 1
+        },
+        "Authentication and Access Control": {
+          "Authentication and Access Control": 14,
+          "Application Failure and Exceptions": 2,
+          "Insufficient Evidence": 3
+        },
+        "Application Failure and Exceptions": {
+          "Application Failure and Exceptions": 13,
+          "Performance and Latency": 3,
+          "Insufficient Evidence": 3,
+          "Authentication and Access Control": 1
+        },
+        "Infrastructure and Capacity Constraints": {
+          "Infrastructure and Capacity Constraints": 14,
+          "Performance and Latency": 2,
+          "Insufficient Evidence": 1,
+          "Application Failure and Exceptions": 1,
+          "Authentication and Access Control": 1
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "Data Pipeline and Scheduled Jobs": 11,
+          "Insufficient Evidence": 3,
+          "Performance and Latency": 2,
+          "Application Failure and Exceptions": 2,
+          "Database and Storage": 1
+        },
+        "External Dependency and Integrations": {
+          "External Dependency and Integrations": 12,
+          "Insufficient Evidence": 3,
+          "Network and Connectivity": 1,
+          "Performance and Latency": 1,
+          "Application Failure and Exceptions": 2,
+          "Authentication and Access Control": 1
+        },
+        "Network and Connectivity": {
+          "Network and Connectivity": 9,
+          "Performance and Latency": 4,
+          "Insufficient Evidence": 3,
+          "External Dependency and Integrations": 1,
+          "Application Failure and Exceptions": 1,
+          "Infrastructure and Capacity Constraints": 1,
+          "Database and Storage": 1
+        }
+      },
+      "latency_ms": {
+        "mean": 0.011,
+        "p50": 0.009,
+        "p95": 0.016
+      }
+    },
+    "deterministic_nlu": {
+      "accuracy": 0.8974,
+      "macro_f1": 0.9172,
+      "per_category": {
+        "Performance and Latency": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "support": 20
+        },
+        "Database and Storage": {
+          "precision": 1.0,
+          "recall": 0.8421,
+          "f1": 0.9143,
+          "support": 19
+        },
+        "Authentication and Access Control": {
+          "precision": 0.9474,
+          "recall": 0.9474,
+          "f1": 0.9474,
+          "support": 19
+        },
+        "Application Failure and Exceptions": {
+          "precision": 0.9474,
+          "recall": 0.9,
+          "f1": 0.9231,
+          "support": 20
+        },
+        "Infrastructure and Capacity Constraints": {
+          "precision": 0.8,
+          "recall": 0.8421,
+          "f1": 0.8205,
+          "support": 19
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "precision": 1.0,
+          "recall": 0.9474,
+          "f1": 0.973,
+          "support": 19
+        },
+        "External Dependency and Integrations": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 20
+        },
+        "Network and Connectivity": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.95,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "Performance and Latency": {
+          "Performance and Latency": 20
+        },
+        "Database and Storage": {
+          "Database and Storage": 16,
+          "Infrastructure and Capacity Constraints": 2,
+          "General Operational Issue": 1
+        },
+        "Authentication and Access Control": {
+          "Authentication and Access Control": 18,
+          "Network and Connectivity": 1
+        },
+        "Application Failure and Exceptions": {
+          "Application Failure and Exceptions": 18,
+          "General Operational Issue": 2
+        },
+        "Infrastructure and Capacity Constraints": {
+          "Infrastructure and Capacity Constraints": 16,
+          "Application Failure and Exceptions": 1,
+          "General Operational Issue": 2
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "Data Pipeline and Scheduled Jobs": 18,
+          "General Operational Issue": 1
+        },
+        "External Dependency and Integrations": {
+          "External Dependency and Integrations": 15,
+          "Performance and Latency": 2,
+          "Authentication and Access Control": 1,
+          "General Operational Issue": 1,
+          "Infrastructure and Capacity Constraints": 1
+        },
+        "Network and Connectivity": {
+          "Network and Connectivity": 19,
+          "Infrastructure and Capacity Constraints": 1
+        }
+      },
+      "latency_ms": {
+        "mean": 0.154,
+        "p50": 0.132,
+        "p95": 0.223
+      }
+    },
+    "tfidf_logreg_5fold_cv": {
+      "accuracy": 0.7372,
+      "macro_f1": 0.7348,
+      "per_category": {
+        "Performance and Latency": {
+          "precision": 0.65,
+          "recall": 0.65,
+          "f1": 0.65,
+          "support": 20
+        },
+        "Database and Storage": {
+          "precision": 0.65,
+          "recall": 0.6842,
+          "f1": 0.6667,
+          "support": 19
+        },
+        "Authentication and Access Control": {
+          "precision": 0.9167,
+          "recall": 0.5789,
+          "f1": 0.7097,
+          "support": 19
+        },
+        "Application Failure and Exceptions": {
+          "precision": 0.7143,
+          "recall": 0.75,
+          "f1": 0.7317,
+          "support": 20
+        },
+        "Infrastructure and Capacity Constraints": {
+          "precision": 0.8571,
+          "recall": 0.6316,
+          "f1": 0.7273,
+          "support": 19
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "precision": 0.8333,
+          "recall": 0.7895,
+          "f1": 0.8108,
+          "support": 19
+        },
+        "External Dependency and Integrations": {
+          "precision": 0.72,
+          "recall": 0.9,
+          "f1": 0.8,
+          "support": 20
+        },
+        "Network and Connectivity": {
+          "precision": 0.6923,
+          "recall": 0.9,
+          "f1": 0.7826,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "Performance and Latency": {
+          "Performance and Latency": 13,
+          "External Dependency and Integrations": 2,
+          "Database and Storage": 1,
+          "Application Failure and Exceptions": 3,
+          "Network and Connectivity": 1
+        },
+        "Database and Storage": {
+          "Database and Storage": 13,
+          "Infrastructure and Capacity Constraints": 1,
+          "Performance and Latency": 2,
+          "Authentication and Access Control": 1,
+          "Network and Connectivity": 1,
+          "Data Pipeline and Scheduled Jobs": 1
+        },
+        "Authentication and Access Control": {
+          "Authentication and Access Control": 11,
+          "Performance and Latency": 1,
+          "Application Failure and Exceptions": 2,
+          "Data Pipeline and Scheduled Jobs": 1,
+          "External Dependency and Integrations": 2,
+          "Database and Storage": 2
+        },
+        "Application Failure and Exceptions": {
+          "Application Failure and Exceptions": 15,
+          "Network and Connectivity": 2,
+          "Performance and Latency": 1,
+          "Infrastructure and Capacity Constraints": 1,
+          "External Dependency and Integrations": 1
+        },
+        "Infrastructure and Capacity Constraints": {
+          "Infrastructure and Capacity Constraints": 12,
+          "Database and Storage": 3,
+          "Application Failure and Exceptions": 1,
+          "Performance and Latency": 1,
+          "Network and Connectivity": 1,
+          "Data Pipeline and Scheduled Jobs": 1
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "Data Pipeline and Scheduled Jobs": 15,
+          "Performance and Latency": 2,
+          "Network and Connectivity": 1,
+          "External Dependency and Integrations": 1
+        },
+        "External Dependency and Integrations": {
+          "External Dependency and Integrations": 18,
+          "Network and Connectivity": 2
+        },
+        "Network and Connectivity": {
+          "Network and Connectivity": 18,
+          "External Dependency and Integrations": 1,
+          "Database and Storage": 1
+        }
+      },
+      "latency_ms": {
+        "mean": 0.385,
+        "p50": 0.341,
+        "p95": 0.566
+      }
+    }
+  },
+  "vague_input_detection": {
+    "detected": 12,
+    "total": 12,
+    "rate": 1.0,
+    "missed_cases": []
+  },
+  "negation_handling": {
+    "category_correct": 12,
+    "contradiction_flagged": 12,
+    "total": 12,
+    "accuracy": 1.0,
+    "contradiction_rate": 1.0
+  },
+  "knowledge_base_retrieval": {
+    "semantic_tfidf": {
+      "queries": 16,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    },
+    "keyword_fallback": {
+      "queries": 16,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "failure_count": 16,
+  "failure_cases": [
+    {
+      "id": "EVAL-026",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "Infrastructure and Capacity Constraints",
+      "confidence": 0.65,
+      "text": "Storage volume IOPS throttling caused write-ahead log flush stalls on the primary node."
+    },
+    {
+      "id": "EVAL-031",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "Infrastructure and Capacity Constraints",
+      "confidence": 0.65,
+      "text": "Object storage bucket returned 503 SlowDown while uploading nightly snapshot archives."
+    },
+    {
+      "id": "EVAL-036",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "VACUUM autoworkers fell behind causing transaction ID wraparound warnings on the ledger DB."
+    },
+    {
+      "id": "EVAL-047",
+      "difficulty": "hard",
+      "expected": "Authentication and Access Control",
+      "predicted": "Network and Connectivity",
+      "confidence": 0.65,
+      "text": "API keys issued this morning fail signature verification with HTTP 401 across edge nodes."
+    },
+    {
+      "id": "EVAL-065",
+      "difficulty": "hard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Schema validation mismatch between v1 and v2 DTOs triggers 500 serialization faults."
+    },
+    {
+      "id": "EVAL-072",
+      "difficulty": "hard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Corrupt JSON deserialization throws uncaught ValueError inside the webhook processor."
+    },
+    {
+      "id": "EVAL-083",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "Application Failure and Exceptions",
+      "confidence": 0.85,
+      "text": "Linux file descriptor ulimit hit 1024 per worker causing too many open files errors."
+    },
+    {
+      "id": "EVAL-088",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Excessive disk write amplification wore out temp NVMe queue depth on batch hosts."
+    },
+    {
+      "id": "EVAL-090",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Cgroup memory cap misconfiguration starved the sidecar collector during peak ingestion."
+    },
+    {
+      "id": "EVAL-095",
+      "difficulty": "standard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Scheduled report generation cron job exited with code 1 and skipped customer email exports."
+    },
+    {
+      "id": "EVAL-114",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "Performance and Latency",
+      "confidence": 0.65,
+      "text": "Partner ERP SOAP endpoint changed TLS requirements breaking order fulfillment callbacks."
+    },
+    {
+      "id": "EVAL-116",
+      "difficulty": "paraphrase",
+      "expected": "External Dependency and Integrations",
+      "predicted": "Authentication and Access Control",
+      "confidence": 0.65,
+      "text": "CRM webhook sync failing because the third-party SaaS vendor revoked our integration token."
+    },
+    {
+      "id": "EVAL-119",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Map geocoding third-party service deprecated v1 endpoint returning HTTP 410 Gone."
+    },
+    {
+      "id": "EVAL-123",
+      "difficulty": "standard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "Performance and Latency",
+      "confidence": 0.85,
+      "text": "Vendor KYC verification API latency spiked to 15 seconds breaking onboarding integration."
+    },
+    {
+      "id": "EVAL-124",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "Infrastructure and Capacity Constraints",
+      "confidence": 0.65,
+      "text": "Cloudflare Turnstile verification endpoint unreachable from egress worker causing blocked signups."
+    },
+    {
+      "id": "EVAL-133",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "Infrastructure and Capacity Constraints",
+      "confidence": 0.65,
+      "text": "Security group update blocked outbound port 443 network connectivity for API pods."
+    }
+  ]
+}

@@ -81,6 +81,10 @@ MULTIWORD_PHRASES: Dict[str, List[str]] = {
         "slow queries",
         "connection limit reached",
         "database is down",
+        "replica lag",
+        "lock wait timeout",
+        "sequential scans",
+        "pgbouncer",
     ],
     CATEGORIES["AUTHENTICATION_ACCESS"]: [
         "cannot log in",
@@ -140,6 +144,12 @@ MULTIWORD_PHRASES: Dict[str, List[str]] = {
         "cpu spike",
         "memory leak",
         "disk full",
+        "disk space",
+        "cpu utilization",
+        "cpu throttling",
+        "memory pressure",
+        "inode depletion",
+        "heap exhaustion",
         "heap space",
     ],
     CATEGORIES["DATA_PIPELINE"]: [
@@ -156,6 +166,11 @@ MULTIWORD_PHRASES: Dict[str, List[str]] = {
         "data sync error",
         "queue backed up",
         "worker timeout",
+        "airflow dag",
+        "etl pipeline",
+        "schema drift",
+        "consumer offsets",
+        "dead-letter queue",
     ],
     CATEGORIES["EXTERNAL_DEPENDENCY"]: [
         "third-party api unavailable",
@@ -170,28 +185,43 @@ MULTIWORD_PHRASES: Dict[str, List[str]] = {
         "checkout failing",
         "checkout fails",
         "webhook failing",
+        "webhook delivery failed",
         "stripe error",
+        "third-party api",
+        "external api",
+        "vendor api",
+        "circuit breaker",
+        "rate-limiting",
         "gateway timeout",
     ],
     CATEGORIES["NETWORK_CONNECTIVITY"]: [
         "connection refused",
         "dns resolution failure",
         "ssl certificate expired",
-        "network timeout",
+        "tls certificate expired",
+        "dns resolution failed",
+        "dns failure",
         "packet loss",
+        "network timeout",
+        "network unreachable",
+        "host unreachable",
+        "connection reset",
+        "firewall rule",
+        "vpn tunnel",
         "socket closed",
         "gateway 502",
         "504 gateway timeout",
+        "handshake timeout",
     ],
 }
 
 
 KEYWORD_PAIRS: Dict[str, List[Tuple[Set[str], Set[str]]]] = {
     CATEGORIES["PERFORMANCE_LATENCY"]: [
-        ({"website", "site", "page", "app", "application", "system", "ui"},
-         {"slow", "sluggish", "forever", "lag", "latency", "delay", "load", "loading", "spin"}),
-        ({"api", "endpoint", "request", "call"},
-         {"slow", "latency", "delay", "timeout", "lag"}),
+        ({"website", "site", "page", "app", "application", "system", "ui", "portal", "dashboard", "feed"},
+         {"slow", "sluggish", "forever", "lag", "latency", "delay", "load", "loading", "spin", "slowly", "hang"}),
+        ({"api", "endpoint", "request", "call", "proxy", "gateway", "resolver", "routes", "response", "ttfb", "edge"},
+         {"slow", "latency", "delay", "delays", "timeout", "lag", "degraded", "jitter", "times", "seconds"}),
     ],
     CATEGORIES["DATABASE_STORAGE"]: [
         ({"database", "db", "postgres", "mysql", "mongodb", "redis", "sql"},
@@ -199,14 +229,14 @@ KEYWORD_PAIRS: Dict[str, List[Tuple[Set[str], Set[str]]]] = {
         ({"query", "queries"}, {"slow", "hanging", "timing out", "expensive"}),
     ],
     CATEGORIES["AUTHENTICATION_ACCESS"]: [
-        ({"login", "signin", "sign-in", "auth", "account", "token", "password", "sso"},
-         {"fail", "failing", "failed", "denied", "unable", "cannot", "invalid", "rejected", "blocked"}),
-        ({"user", "users", "customer", "customers"},
-         {"cannot access", "locked out", "unauthorized", "login", "authenticate"}),
+        ({"login", "signin", "sign-in", "auth", "account", "token", "password", "sso", "saml", "okta", "oidc", "rbac", "iam", "ldap", "mfa", "jwt"},
+         {"fail", "failing", "failed", "denied", "unable", "cannot", "invalid", "rejected", "blocked", "expired", "locked", "skew", "stalled", "revocation", "out"}),
+        ({"user", "users", "customer", "customers", "approvers", "admins"},
+         {"cannot access", "locked out", "unauthorized", "login", "authenticate", "401", "403"}),
     ],
     CATEGORIES["APPLICATION_FAILURE"]: [
-        ({"application", "app", "service", "system", "server"},
-         {"crash", "crashing", "crashes", "crashed", "stopped", "broken", "500", "exception", "error"}),
+        ({"application", "app", "service", "system", "server", "handler", "worker", "microservice"},
+         {"crash", "crashing", "crashes", "crashed", "stopped", "broken", "500", "exception", "error", "traceback", "panic", "faults", "keyerror", "typeerror", "valueerror", "nullpointer"}),
         ({"upload", "uploading", "file", "document"},
          {"error", "fails", "failing", "broken", "rejected"}),
         ({"earlier", "yesterday", "before"},
@@ -214,23 +244,29 @@ KEYWORD_PAIRS: Dict[str, List[Tuple[Set[str], Set[str]]]] = {
     ],
     CATEGORIES["INFRASTRUCTURE_CAPACITY"]: [
         ({"traffic", "users", "requests", "volume", "load"},
-         {"increase", "increases", "spike", "peak", "high", "surge", "slow", "unresponsive"}),
-        ({"server", "host", "pod", "node", "instance"},
-         {"unresponsive", "overloaded", "dead", "freezes", "locked", "high cpu", "high memory"}),
-        ({"memory", "ram", "cpu"},
-         {"leak", "high", "exhausted", "100%", "spiking", "limit"}),
+         {"increase", "increases", "spike", "peak", "high", "surge", "slow", "unresponsive", "saturated"}),
+        ({"server", "host", "pod", "pods", "node", "nodes", "instance", "cluster", "container", "worker"},
+         {"unresponsive", "overloaded", "dead", "freezes", "locked", "high cpu", "high memory", "evict", "evicted", "oom", "oomkilled", "capacity", "hot", "pending", "ulimit"}),
+        ({"memory", "ram", "cpu", "disk", "storage", "inode", "processor", "vcpu", "swap", "cgroup"},
+         {"leak", "high", "exhausted", "exhaustion", "depletion", "100%", "95%", "97%", "98%", "spiking", "limit", "limits", "pressure", "saturation", "throttling", "quota", "thrashing"}),
     ],
     CATEGORIES["DATA_PIPELINE"]: [
-        ({"scheduled", "cron", "etl", "batch", "pipeline", "job", "jobs"},
-         {"fail", "failing", "failed", "abort", "aborted", "stuck", "stopped", "incomplete"}),
-        ({"data", "records", "sync", "export", "import"},
-         {"missing", "stale", "lagging", "failed", "delayed"}),
+        ({"scheduled", "cron", "etl", "batch", "pipeline", "job", "jobs", "dag", "airflow", "spark", "dbt", "cdc", "workflow", "kafka", "stream"},
+         {"fail", "failing", "failed", "abort", "aborted", "stuck", "stopped", "incomplete", "stalled", "missed", "hung", "backlog", "drift", "exhausted", "duplicate", "corruption", "rebalance"}),
+        ({"data", "records", "sync", "export", "import", "warehouse", "parquet"},
+         {"missing", "stale", "lagging", "failed", "delayed", "dropped"}),
     ],
     CATEGORIES["EXTERNAL_DEPENDENCY"]: [
-        ({"payment", "payments", "checkout", "billing", "stripe", "paypal"},
-         {"fail", "failing", "failed", "error", "intermittent", "declined", "cannot"}),
-        ({"third-party", "external", "vendor", "partner", "gateway"},
-         {"timeout", "unresponsive", "down", "error", "unavailable"}),
+        ({"payment", "payments", "checkout", "billing", "stripe", "paypal", "razorpay", "twilio", "sendgrid", "zendesk"},
+         {"fail", "failing", "failed", "error", "intermittent", "declined", "cannot", "outage", "502", "503", "429", "degraded", "timeout"}),
+        ({"third-party", "external", "vendor", "partner", "saas", "upstream", "integration"},
+         {"timeout", "unresponsive", "down", "error", "unavailable", "outage", "502", "503", "429", "failed", "rejects", "expired", "malformed"}),
+    ],
+    CATEGORIES["NETWORK_CONNECTIVITY"]: [
+        ({"dns", "coredns", "tls", "ssl", "mtls", "vpc", "subnet", "vpn", "bgp", "firewall", "nat", "ingress", "tcp", "socket", "network", "mpls"},
+         {"fail", "failed", "failing", "expired", "drop", "dropped", "refused", "reset", "unreachable", "timeout", "flap", "blocked", "loss", "exhaustion", "mismatch", "econnreset"}),
+        ({"packet", "packets", "icmp", "route", "routing", "peering"},
+         {"loss", "drop", "drops", "asymmetric", "flap", "reset", "timeout", "unreachable"}),
     ],
 }
 
@@ -254,26 +290,38 @@ NEGATION_RULES = [
     {
         "component": "database",
         "category": CATEGORIES["DATABASE_STORAGE"],
-        "regex": r"\b(database|db|queries|query)\s+(is|seems|appears|looks)\s+(fine|healthy|normal|ok|okay|fast|good|working)\b|\b(not|isn't|no)\s+(a\s+)?(database|db)\s+(issue|problem|bottleneck|overload)\b|\b(database|db)\s+(is\s+)?not\s+(overloaded|slow|failing)\b",
+        "regex": r"\b(database|db|queries|query)\s+(is|seems|appears|looks|look)\s+(fine|healthy|normal|ok|okay|fast|good|working)\b|\b(not|isn't|no)\s+(a\s+)?(database|db)\s+(issue|problem|bottleneck|overload)\b|\b(database|db)\s+(is\s+)?not\s+(overloaded|slow|failing)\b",
         "statement": "The user reported that the database appears healthy/normal, reducing probability of a database bottleneck.",
     },
     {
         "component": "cpu_memory",
         "category": CATEGORIES["INFRASTRUCTURE_CAPACITY"],
-        "regex": r"\b(cpu|memory|ram|resource|server)\s+(usage\s+)?(is|seems|appears)\s+(normal|fine|low|healthy|ok|okay)\b|\b(not|isn't)\s+(a\s+)?(cpu|memory|resource)\s+(issue|problem)\b",
+        "regex": r"\b(cpu|memory|ram|resource|server)\s+(usage\s+)?(is|seems|appears)\s+(normal|fine|low|healthy|ok|okay)\b|\bnormal\s+(memory|cpu)\b|\b(not|isn't)\s+(a\s+)?(cpu|memory|resource)\s+(issue|problem)\b",
         "statement": "CPU/memory metrics were noted as normal, reducing likelihood of basic resource exhaustion.",
     },
     {
         "component": "login_auth",
         "category": CATEGORIES["AUTHENTICATION_ACCESS"],
-        "regex": r"\b(login|auth|sign\s*in)\s+(is\s+)?(working|works|fine|ok|successful|loads)\b",
+        "regex": r"\b(login|auth|authentication|sign\s*in)\s+(is\s+)?(working|works|fine|ok|successful|loads)\b|\bno\s+(auth|authentication|login)\s+(errors|issues|failures)\b",
         "statement": "Authentication/login was reported as working, narrowing focus away from initial access credentials.",
     },
     {
         "component": "network",
         "category": CATEGORIES["NETWORK_CONNECTIVITY"],
-        "regex": r"\b(network|internet|connectivity)\s+(is|seems)\s+(fine|stable|up|ok)\b",
+        "regex": r"\b(network|internet|connectivity|dns)\s+(is|seems|looks)\s+(fine|stable|up|ok|healthy|reachable)\b|\bno\s+dns\s+(errors|issues|failures)\b",
         "statement": "Network connectivity was identified as normal, favoring an application-level constraint.",
+    },
+    {
+        "component": "latency",
+        "category": CATEGORIES["PERFORMANCE_LATENCY"],
+        "regex": r"\b(api\s+)?latency\s+(is|seems|looks)\s+(normal|fine|low|healthy|ok)\b",
+        "statement": "API latency was noted as normal, reducing likelihood of a pure performance bottleneck.",
+    },
+    {
+        "component": "app_crash",
+        "category": CATEGORIES["APPLICATION_FAILURE"],
+        "regex": r"\bnot\s+crashing\b|\bno\s+http\s+500\s+(error|errors)\b",
+        "statement": "Application crashes/HTTP 500 errors were explicitly ruled out by the reporter.",
     },
 ]
 
@@ -310,10 +358,20 @@ def is_vague_input(text: str) -> bool:
         "system down",
         "problem with my app",
         "showing an error",
+        "acting weird",
+        "check prod",
+        "complained about an issue",
+        "urgent problem",
+        "feels off",
+        "saw an error",
+        "things broke",
+        "having trouble",
+        "look into this",
+        "it is broken",
     ]
     if len(words) < 3:
         return True
-    if any(norm == phrase or norm.startswith(phrase) for phrase in generic_phrases) and len(words) <= 5:
+    if any(phrase in norm for phrase in generic_phrases) and len(words) <= 6:
         return True
     return False
 

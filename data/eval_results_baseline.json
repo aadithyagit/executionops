@@ -1,0 +1,1052 @@
+{
+  "evaluated_at_utc": "2026-12-26T00:13:26.907151+00:00",
+  "dataset_summary": {
+    "total_samples": 168,
+    "categorized_samples": 156,
+    "negation_samples": 12,
+    "vague_samples": 12,
+    "categories": 8
+  },
+  "models": {
+    "naive_keyword_baseline": {
+      "accuracy": 0.6346,
+      "macro_f1": 0.687,
+      "per_category": {
+        "Performance and Latency": {
+          "precision": 0.4839,
+          "recall": 0.75,
+          "f1": 0.5882,
+          "support": 20
+        },
+        "Database and Storage": {
+          "precision": 0.8462,
+          "recall": 0.5789,
+          "f1": 0.6875,
+          "support": 19
+        },
+        "Authentication and Access Control": {
+          "precision": 0.8235,
+          "recall": 0.7368,
+          "f1": 0.7778,
+          "support": 19
+        },
+        "Application Failure and Exceptions": {
+          "precision": 0.5909,
+          "recall": 0.65,
+          "f1": 0.619,
+          "support": 20
+        },
+        "Infrastructure and Capacity Constraints": {
+          "precision": 0.875,
+          "recall": 0.7368,
+          "f1": 0.8,
+          "support": 19
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "precision": 1.0,
+          "recall": 0.5789,
+          "f1": 0.7333,
+          "support": 19
+        },
+        "External Dependency and Integrations": {
+          "precision": 0.9231,
+          "recall": 0.6,
+          "f1": 0.7273,
+          "support": 20
+        },
+        "Network and Connectivity": {
+          "precision": 0.75,
+          "recall": 0.45,
+          "f1": 0.5625,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "Performance and Latency": {
+          "Performance and Latency": 15,
+          "Network and Connectivity": 2,
+          "Insufficient Evidence": 2,
+          "Application Failure and Exceptions": 1
+        },
+        "Database and Storage": {
+          "Database and Storage": 11,
+          "Performance and Latency": 4,
+          "Insufficient Evidence": 3,
+          "Infrastructure and Capacity Constraints": 1
+        },
+        "Authentication and Access Control": {
+          "Authentication and Access Control": 14,
+          "Application Failure and Exceptions": 2,
+          "Insufficient Evidence": 3
+        },
+        "Application Failure and Exceptions": {
+          "Application Failure and Exceptions": 13,
+          "Performance and Latency": 3,
+          "Insufficient Evidence": 3,
+          "Authentication and Access Control": 1
+        },
+        "Infrastructure and Capacity Constraints": {
+          "Infrastructure and Capacity Constraints": 14,
+          "Performance and Latency": 2,
+          "Insufficient Evidence": 1,
+          "Application Failure and Exceptions": 1,
+          "Authentication and Access Control": 1
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "Data Pipeline and Scheduled Jobs": 11,
+          "Insufficient Evidence": 3,
+          "Performance and Latency": 2,
+          "Application Failure and Exceptions": 2,
+          "Database and Storage": 1
+        },
+        "External Dependency and Integrations": {
+          "External Dependency and Integrations": 12,
+          "Insufficient Evidence": 3,
+          "Network and Connectivity": 1,
+          "Performance and Latency": 1,
+          "Application Failure and Exceptions": 2,
+          "Authentication and Access Control": 1
+        },
+        "Network and Connectivity": {
+          "Network and Connectivity": 9,
+          "Performance and Latency": 4,
+          "Insufficient Evidence": 3,
+          "External Dependency and Integrations": 1,
+          "Application Failure and Exceptions": 1,
+          "Infrastructure and Capacity Constraints": 1,
+          "Database and Storage": 1
+        }
+      },
+      "latency_ms": {
+        "mean": 0.009,
+        "p50": 0.009,
+        "p95": 0.01
+      }
+    },
+    "deterministic_nlu": {
+      "accuracy": 0.5064,
+      "macro_f1": 0.6048,
+      "per_category": {
+        "Performance and Latency": {
+          "precision": 0.8889,
+          "recall": 0.8,
+          "f1": 0.8421,
+          "support": 20
+        },
+        "Database and Storage": {
+          "precision": 1.0,
+          "recall": 0.7368,
+          "f1": 0.8485,
+          "support": 19
+        },
+        "Authentication and Access Control": {
+          "precision": 0.875,
+          "recall": 0.7368,
+          "f1": 0.8,
+          "support": 19
+        },
+        "Application Failure and Exceptions": {
+          "precision": 0.7778,
+          "recall": 0.7,
+          "f1": 0.7368,
+          "support": 20
+        },
+        "Infrastructure and Capacity Constraints": {
+          "precision": 0.8182,
+          "recall": 0.4737,
+          "f1": 0.6,
+          "support": 19
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "precision": 1.0,
+          "recall": 0.2632,
+          "f1": 0.4167,
+          "support": 19
+        },
+        "External Dependency and Integrations": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333,
+          "support": 20
+        },
+        "Network and Connectivity": {
+          "precision": 1.0,
+          "recall": 0.15,
+          "f1": 0.2609,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "Performance and Latency": {
+          "Performance and Latency": 16,
+          "General Operational Issue": 4
+        },
+        "Database and Storage": {
+          "Database and Storage": 14,
+          "General Operational Issue": 3,
+          "Performance and Latency": 1,
+          "Infrastructure and Capacity Constraints": 1
+        },
+        "Authentication and Access Control": {
+          "Authentication and Access Control": 14,
+          "General Operational Issue": 5
+        },
+        "Application Failure and Exceptions": {
+          "Application Failure and Exceptions": 14,
+          "General Operational Issue": 6
+        },
+        "Infrastructure and Capacity Constraints": {
+          "Infrastructure and Capacity Constraints": 9,
+          "General Operational Issue": 9,
+          "Application Failure and Exceptions": 1
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "Data Pipeline and Scheduled Jobs": 5,
+          "General Operational Issue": 14
+        },
+        "External Dependency and Integrations": {
+          "External Dependency and Integrations": 4,
+          "General Operational Issue": 14,
+          "Authentication and Access Control": 1,
+          "Performance and Latency": 1
+        },
+        "Network and Connectivity": {
+          "General Operational Issue": 12,
+          "Network and Connectivity": 3,
+          "Infrastructure and Capacity Constraints": 1,
+          "Application Failure and Exceptions": 3,
+          "Authentication and Access Control": 1
+        }
+      },
+      "latency_ms": {
+        "mean": 0.109,
+        "p50": 0.091,
+        "p95": 0.169
+      }
+    },
+    "tfidf_logreg_5fold_cv": {
+      "accuracy": 0.7372,
+      "macro_f1": 0.7348,
+      "per_category": {
+        "Performance and Latency": {
+          "precision": 0.65,
+          "recall": 0.65,
+          "f1": 0.65,
+          "support": 20
+        },
+        "Database and Storage": {
+          "precision": 0.65,
+          "recall": 0.6842,
+          "f1": 0.6667,
+          "support": 19
+        },
+        "Authentication and Access Control": {
+          "precision": 0.9167,
+          "recall": 0.5789,
+          "f1": 0.7097,
+          "support": 19
+        },
+        "Application Failure and Exceptions": {
+          "precision": 0.7143,
+          "recall": 0.75,
+          "f1": 0.7317,
+          "support": 20
+        },
+        "Infrastructure and Capacity Constraints": {
+          "precision": 0.8571,
+          "recall": 0.6316,
+          "f1": 0.7273,
+          "support": 19
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "precision": 0.8333,
+          "recall": 0.7895,
+          "f1": 0.8108,
+          "support": 19
+        },
+        "External Dependency and Integrations": {
+          "precision": 0.72,
+          "recall": 0.9,
+          "f1": 0.8,
+          "support": 20
+        },
+        "Network and Connectivity": {
+          "precision": 0.6923,
+          "recall": 0.9,
+          "f1": 0.7826,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "Performance and Latency": {
+          "Performance and Latency": 13,
+          "External Dependency and Integrations": 2,
+          "Database and Storage": 1,
+          "Application Failure and Exceptions": 3,
+          "Network and Connectivity": 1
+        },
+        "Database and Storage": {
+          "Database and Storage": 13,
+          "Infrastructure and Capacity Constraints": 1,
+          "Performance and Latency": 2,
+          "Authentication and Access Control": 1,
+          "Network and Connectivity": 1,
+          "Data Pipeline and Scheduled Jobs": 1
+        },
+        "Authentication and Access Control": {
+          "Authentication and Access Control": 11,
+          "Performance and Latency": 1,
+          "Application Failure and Exceptions": 2,
+          "Data Pipeline and Scheduled Jobs": 1,
+          "External Dependency and Integrations": 2,
+          "Database and Storage": 2
+        },
+        "Application Failure and Exceptions": {
+          "Application Failure and Exceptions": 15,
+          "Network and Connectivity": 2,
+          "Performance and Latency": 1,
+          "Infrastructure and Capacity Constraints": 1,
+          "External Dependency and Integrations": 1
+        },
+        "Infrastructure and Capacity Constraints": {
+          "Infrastructure and Capacity Constraints": 12,
+          "Database and Storage": 3,
+          "Application Failure and Exceptions": 1,
+          "Performance and Latency": 1,
+          "Network and Connectivity": 1,
+          "Data Pipeline and Scheduled Jobs": 1
+        },
+        "Data Pipeline and Scheduled Jobs": {
+          "Data Pipeline and Scheduled Jobs": 15,
+          "Performance and Latency": 2,
+          "Network and Connectivity": 1,
+          "External Dependency and Integrations": 1
+        },
+        "External Dependency and Integrations": {
+          "External Dependency and Integrations": 18,
+          "Network and Connectivity": 2
+        },
+        "Network and Connectivity": {
+          "Network and Connectivity": 18,
+          "External Dependency and Integrations": 1,
+          "Database and Storage": 1
+        }
+      },
+      "latency_ms": {
+        "mean": 0.466,
+        "p50": 0.358,
+        "p95": 0.701
+      }
+    }
+  },
+  "vague_input_detection": {
+    "detected": 3,
+    "total": 12,
+    "rate": 0.25,
+    "missed_cases": [
+      {
+        "id": "EVAL-159",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "System is acting weird today."
+      },
+      {
+        "id": "EVAL-160",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Please check prod."
+      },
+      {
+        "id": "EVAL-161",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Users complained about an issue."
+      },
+      {
+        "id": "EVAL-163",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Help, urgent problem!"
+      },
+      {
+        "id": "EVAL-164",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Everything feels off right now."
+      },
+      {
+        "id": "EVAL-165",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Customer saw an error."
+      },
+      {
+        "id": "EVAL-166",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Things broke after earlier."
+      },
+      {
+        "id": "EVAL-167",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Having trouble with the app."
+      },
+      {
+        "id": "EVAL-168",
+        "expected": "Insufficient Evidence",
+        "predicted": "General Operational Issue",
+        "confidence": 0.35,
+        "text": "Can someone look into this?"
+      }
+    ]
+  },
+  "negation_handling": {
+    "category_correct": 8,
+    "contradiction_flagged": 9,
+    "total": 12,
+    "accuracy": 0.6667,
+    "contradiction_rate": 0.75
+  },
+  "knowledge_base_retrieval": {
+    "semantic_tfidf": {
+      "queries": 16,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    },
+    "keyword_fallback": {
+      "queries": 16,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "failure_count": 77,
+  "failure_cases": [
+    {
+      "id": "EVAL-007",
+      "difficulty": "hard",
+      "expected": "Performance and Latency",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Throughput remained flat while tail latency tripled across the GraphQL resolver layer."
+    },
+    {
+      "id": "EVAL-008",
+      "difficulty": "hard",
+      "expected": "Performance and Latency",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Thread pool queuing caused 8-second response times on stateless catalog read routes."
+    },
+    {
+      "id": "EVAL-014",
+      "difficulty": "hard",
+      "expected": "Performance and Latency",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Reverse proxy TTFB degraded from 90ms to 3100ms following a TLS cipher reconfiguration."
+    },
+    {
+      "id": "EVAL-018",
+      "difficulty": "hard",
+      "expected": "Performance and Latency",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Backend edge handlers exhibit severe jitter and elevated round-trip processing delays."
+    },
+    {
+      "id": "EVAL-025",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "PgBouncer reached max client connection limit and rejects new transactions."
+    },
+    {
+      "id": "EVAL-026",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Storage volume IOPS throttling caused write-ahead log flush stalls on the primary node."
+    },
+    {
+      "id": "EVAL-029",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "Performance and Latency",
+      "confidence": 0.65,
+      "text": "Read replica lag climbed to 12 minutes so newly saved records appear missing to users."
+    },
+    {
+      "id": "EVAL-031",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "Infrastructure and Capacity Constraints",
+      "confidence": 0.65,
+      "text": "Object storage bucket returned 503 SlowDown while uploading nightly snapshot archives."
+    },
+    {
+      "id": "EVAL-036",
+      "difficulty": "hard",
+      "expected": "Database and Storage",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "VACUUM autoworkers fell behind causing transaction ID wraparound warnings on the ledger DB."
+    },
+    {
+      "id": "EVAL-043",
+      "difficulty": "hard",
+      "expected": "Authentication and Access Control",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "SAML assertion clock skew of 7 minutes breaks federated Okta sign-in across EU tenants."
+    },
+    {
+      "id": "EVAL-044",
+      "difficulty": "hard",
+      "expected": "Authentication and Access Control",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "RBAC policy sync stalled leaving newly promoted approvers locked out of restricted endpoints."
+    },
+    {
+      "id": "EVAL-047",
+      "difficulty": "hard",
+      "expected": "Authentication and Access Control",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "API keys issued this morning fail signature verification with HTTP 401 across edge nodes."
+    },
+    {
+      "id": "EVAL-052",
+      "difficulty": "hard",
+      "expected": "Authentication and Access Control",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "IAM role assumption expired on the worker fleet causing UnauthorizedOperation responses."
+    },
+    {
+      "id": "EVAL-054",
+      "difficulty": "hard",
+      "expected": "Authentication and Access Control",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Refresh token revocation table fell out of sync forcing re-authentication loops."
+    },
+    {
+      "id": "EVAL-061",
+      "difficulty": "hard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "KeyError traceback in the Python pricing handler breaks cart total calculation for discount codes."
+    },
+    {
+      "id": "EVAL-062",
+      "difficulty": "hard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Bad regex introduced in input validation causes worker processes to abort with unhandled panic."
+    },
+    {
+      "id": "EVAL-065",
+      "difficulty": "hard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Schema validation mismatch between v1 and v2 DTOs triggers 500 serialization faults."
+    },
+    {
+      "id": "EVAL-067",
+      "difficulty": "hard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Division-by-zero bug in analytics aggregation handler returns 500 for zero-traffic tenants."
+    },
+    {
+      "id": "EVAL-068",
+      "difficulty": "standard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Repeated segmentation faults caused the image resizing service to fail readiness probes."
+    },
+    {
+      "id": "EVAL-072",
+      "difficulty": "hard",
+      "expected": "Application Failure and Exceptions",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Corrupt JSON deserialization throws uncaught ValueError inside the webhook processor."
+    },
+    {
+      "id": "EVAL-074",
+      "difficulty": "standard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "CPU utilization pinned at 98% across all production worker nodes during flash sale traffic."
+    },
+    {
+      "id": "EVAL-075",
+      "difficulty": "standard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Disk space reached 97% on /var/log causing container runtime to evict pods."
+    },
+    {
+      "id": "EVAL-077",
+      "difficulty": "paraphrase",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Autoscaler failed to provision new EC2 nodes leaving the cluster out of capacity under load."
+    },
+    {
+      "id": "EVAL-079",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Node ephemeral storage exhaustion triggered kubelet DiskPressure taints on three workers."
+    },
+    {
+      "id": "EVAL-080",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Inode depletion prevented processes from creating temporary lock files despite free gigabytes."
+    },
+    {
+      "id": "EVAL-083",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "Application Failure and Exceptions",
+      "confidence": 0.65,
+      "text": "Linux file descriptor ulimit hit 1024 per worker causing too many open files errors."
+    },
+    {
+      "id": "EVAL-088",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Excessive disk write amplification wore out temp NVMe queue depth on batch hosts."
+    },
+    {
+      "id": "EVAL-089",
+      "difficulty": "paraphrase",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Compute nodes running dangerously hot with 95% sustained processor saturation."
+    },
+    {
+      "id": "EVAL-090",
+      "difficulty": "hard",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Cgroup memory cap misconfiguration starved the sidecar collector during peak ingestion."
+    },
+    {
+      "id": "EVAL-092",
+      "difficulty": "standard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Airflow DAG billing_reconcile missed its SLA because the cron trigger never fired."
+    },
+    {
+      "id": "EVAL-093",
+      "difficulty": "standard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Batch analytics pipeline stalled on partition 2026-12-25 leaving dashboard reports stale."
+    },
+    {
+      "id": "EVAL-094",
+      "difficulty": "paraphrase",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Data ingestion workflow stopped processing Kafka consumer offsets four hours ago."
+    },
+    {
+      "id": "EVAL-095",
+      "difficulty": "standard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Scheduled report generation cron job exited with code 1 and skipped customer email exports."
+    },
+    {
+      "id": "EVAL-096",
+      "difficulty": "hard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Upstream schema drift added an unexpected column and broke the Parquet loader batch job."
+    },
+    {
+      "id": "EVAL-097",
+      "difficulty": "standard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Daily ETL pipeline backlog grew to 400k unprocessed records after worker queue stalled."
+    },
+    {
+      "id": "EVAL-099",
+      "difficulty": "hard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Spark shuffle spill stalled the hourly clickstream aggregation job past its timeout window."
+    },
+    {
+      "id": "EVAL-100",
+      "difficulty": "standard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Batch job retries exhausted while transforming CSV settlement feeds."
+    },
+    {
+      "id": "EVAL-101",
+      "difficulty": "hard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Dead-letter queue spiked with 12,000 malformed events during the CDC stream replay."
+    },
+    {
+      "id": "EVAL-103",
+      "difficulty": "paraphrase",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Reporting workflow is stuck in running state for 6 hours delaying executive morning summaries."
+    },
+    {
+      "id": "EVAL-104",
+      "difficulty": "hard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "dbt incremental model produced duplicate rows after late-arriving event backfill."
+    },
+    {
+      "id": "EVAL-105",
+      "difficulty": "standard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Cron cleanup job hung leaving stale temporary ETL staging directories behind."
+    },
+    {
+      "id": "EVAL-106",
+      "difficulty": "hard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Message broker partition rebalance loop halted the real-time telemetry ingestion job."
+    },
+    {
+      "id": "EVAL-108",
+      "difficulty": "hard",
+      "expected": "Data Pipeline and Scheduled Jobs",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Stream checkpoint corruption forced manual replay of the hourly billing rollup."
+    },
+    {
+      "id": "EVAL-111",
+      "difficulty": "standard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Email notifications fail because SendGrid third-party vendor API is rate-limiting requests."
+    },
+    {
+      "id": "EVAL-112",
+      "difficulty": "paraphrase",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "SMS OTP delivery stopped after Twilio integration returned HTTP 429 quota exceeded."
+    },
+    {
+      "id": "EVAL-113",
+      "difficulty": "standard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Downstream Razorpay payment integration times out when fetching settlement status."
+    },
+    {
+      "id": "EVAL-114",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Partner ERP SOAP endpoint changed TLS requirements breaking order fulfillment callbacks."
+    },
+    {
+      "id": "EVAL-116",
+      "difficulty": "paraphrase",
+      "expected": "External Dependency and Integrations",
+      "predicted": "Authentication and Access Control",
+      "confidence": 0.65,
+      "text": "CRM webhook sync failing because the third-party SaaS vendor revoked our integration token."
+    },
+    {
+      "id": "EVAL-117",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Circuit breaker opened on the external fraud-scoring vendor after consecutive 503 responses."
+    },
+    {
+      "id": "EVAL-118",
+      "difficulty": "standard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "External LLM provider API outage forced all summarization requests onto fallback mode."
+    },
+    {
+      "id": "EVAL-119",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Map geocoding third-party service deprecated v1 endpoint returning HTTP 410 Gone."
+    },
+    {
+      "id": "EVAL-120",
+      "difficulty": "standard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Upstream SaaS billing integration rejects webhook payloads with signature mismatch."
+    },
+    {
+      "id": "EVAL-121",
+      "difficulty": "paraphrase",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Customer support tickets stopped syncing after Zendesk external API degraded globally."
+    },
+    {
+      "id": "EVAL-122",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Push notification delivery stalled due to expired APNs gateway integration certificate."
+    },
+    {
+      "id": "EVAL-123",
+      "difficulty": "standard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "Performance and Latency",
+      "confidence": 0.85,
+      "text": "Vendor KYC verification API latency spiked to 15 seconds breaking onboarding integration."
+    },
+    {
+      "id": "EVAL-124",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Cloudflare Turnstile verification endpoint unreachable from egress worker causing blocked signups."
+    },
+    {
+      "id": "EVAL-125",
+      "difficulty": "standard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Slack alerting integration fails to post incident updates due to external API 500s."
+    },
+    {
+      "id": "EVAL-126",
+      "difficulty": "hard",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "External tax calculation vendor returns malformed XML breaking checkout invoice totals."
+    },
+    {
+      "id": "EVAL-127",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "DNS resolution failed for internal service hostnames across the production VPC."
+    },
+    {
+      "id": "EVAL-130",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "SSL/TLS certificate expired on api.example.com breaking HTTPS connectivity for clients."
+    },
+    {
+      "id": "EVAL-131",
+      "difficulty": "paraphrase",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Workers cannot reach Redis over the private subnet because VPN tunnel dropped."
+    },
+    {
+      "id": "EVAL-132",
+      "difficulty": "hard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "BGP route flap caused intermittent TCP connection resets across regional peering links."
+    },
+    {
+      "id": "EVAL-133",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "Infrastructure and Capacity Constraints",
+      "confidence": 0.65,
+      "text": "Security group update blocked outbound port 443 network connectivity for API pods."
+    },
+    {
+      "id": "EVAL-134",
+      "difficulty": "paraphrase",
+      "expected": "Network and Connectivity",
+      "predicted": "Application Failure and Exceptions",
+      "confidence": 0.65,
+      "text": "Inter-service TCP sockets drop with ECONNRESET and host unreachable errors."
+    },
+    {
+      "id": "EVAL-135",
+      "difficulty": "hard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "MTU mismatch on overlay VXLAN tunnel drops large TLS handshake packets silently."
+    },
+    {
+      "id": "EVAL-136",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "CoreDNS pods unreachable causing lookup timeouts for all cluster DNS queries."
+    },
+    {
+      "id": "EVAL-137",
+      "difficulty": "hard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "NAT gateway ephemeral port exhaustion blocked outbound network connections."
+    },
+    {
+      "id": "EVAL-138",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Bad ingress routing rule returned connection reset by peer for public traffic."
+    },
+    {
+      "id": "EVAL-140",
+      "difficulty": "hard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Service mesh mTLS peer certificate mismatch dropped gRPC connections between pods."
+    },
+    {
+      "id": "EVAL-141",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Reverse proxy TLS handshake timeout spiked after CDN edge node routing change."
+    },
+    {
+      "id": "EVAL-142",
+      "difficulty": "hard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Asymmetric routing through dual firewalls breaks stateful TCP sessions randomly."
+    },
+    {
+      "id": "EVAL-143",
+      "difficulty": "standard",
+      "expected": "Network and Connectivity",
+      "predicted": "Application Failure and Exceptions",
+      "confidence": 0.65,
+      "text": "Network unreachable errors reported when microservices connect across peering VPCs."
+    },
+    {
+      "id": "EVAL-144",
+      "difficulty": "hard",
+      "expected": "Network and Connectivity",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Reverse DNS timeout adds 5-second stalls before rejecting malformed socket connections."
+    },
+    {
+      "id": "EVAL-149",
+      "difficulty": "negation",
+      "expected": "Network and Connectivity",
+      "predicted": "Application Failure and Exceptions",
+      "confidence": 0.65,
+      "text": "Application pods show normal memory and CPU, not crashing, yet DNS resolution fails across the VPC."
+    },
+    {
+      "id": "EVAL-152",
+      "difficulty": "negation",
+      "expected": "Infrastructure and Capacity Constraints",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "No DNS errors and authentication works, but memory pressure is causing OOM kills on workers."
+    },
+    {
+      "id": "EVAL-154",
+      "difficulty": "negation",
+      "expected": "External Dependency and Integrations",
+      "predicted": "General Operational Issue",
+      "confidence": 0.35,
+      "text": "Our backend is not crashing and memory is fine, but the external SMS API returns 503."
+    },
+    {
+      "id": "EVAL-156",
+      "difficulty": "negation",
+      "expected": "Network and Connectivity",
+      "predicted": "Authentication and Access Control",
+      "confidence": 0.65,
+      "text": "No database bottleneck and no auth errors, yet TLS certificate expired causing HTTPS connection failures."
+    }
+  ]
+}
