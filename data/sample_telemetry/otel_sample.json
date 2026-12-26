@@ -1,0 +1,48 @@
+{
+  "resourceMetrics": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "checkout-api"}},
+          {"key": "deployment.environment", "value": {"stringValue": "production"}}
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {"name": "executionops.synthetic.otel"},
+          "metrics": [
+            {
+              "name": "http.server.error_rate",
+              "unit": "%",
+              "gauge": {"dataPoints": [{"asDouble": 12.8}]}
+            },
+            {
+              "name": "http.server.latency_p95_ms",
+              "unit": "ms",
+              "gauge": {"dataPoints": [{"asDouble": 2450.0}]}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "orders-db"}}
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {"name": "executionops.synthetic.otel"},
+          "metrics": [
+            {
+              "name": "db_pool_utilization_percent",
+              "unit": "%",
+              "gauge": {"dataPoints": [{"asDouble": 94.0}]}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

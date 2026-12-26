@@ -1,0 +1,11 @@
+# Synthetic Prometheus exposition sample for ExecutionOps ingestion demos
+# TYPE http_error_rate_percent gauge
+http_error_rate_percent{service="checkout-api",env="production"} 18.4
+# TYPE http_request_latency_p95_ms gauge
+http_request_latency_p95_ms{service="api-gateway",env="production"} 3420.0
+# TYPE container_memory_usage_percent gauge
+container_memory_usage_percent{service="notification-worker",env="production"} 89.2
+# TYPE db_pool_utilization_percent gauge
+db_pool_utilization_percent{service="orders-db",env="production"} 96.5
+# Normal baseline metric (should not trigger alert)
+http_request_latency_p95_ms{service="auth-service",env="production"} 145.0
